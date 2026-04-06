@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Карьерные ориентации{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Шапка -->
+    <header class="app-header">
+        <h1>🎯 Карьерные ориентации</h1>
+        <p class="subtitle">Э. Шейн + А. Ноэ — онлайн-тестирование</p>
+    </header>
+
+    <!-- Прогресс-бар (скрыт на главной и результатах) -->
+    {% if show_progress %}
+    <div class="progress-section">
+        <div class="progress-info">
+            <span>Шаг {{ current_step }} из 5</span>
+            <span>{{ progress_pct }}%</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ progress_pct }}%"></div>
+        </div>
+        <div class="step-labels">
+            <span class="{{ 'active' if current_step >= 1 else '' }}">Настройки</span>
+            <span class="{{ 'active' if current_step >= 2 else '' }}">Шейн</span>
+            <span class="{{ 'active' if current_step >= 3 else '' }}">Мотивация</span>
+            <span class="{{ 'active' if current_step >= 4 else '' }}">Рефлексия</span>
+            <span class="{{ 'active' if current_step >= 5 else '' }}">Результаты</span>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Контент страницы -->
+    <main class="app-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Навигация -->
+    {% if show_nav %}
+    <nav class="app-nav">
+        {% if prev_url %}
+        <a href="{{ prev_url }}" class="btn btn-secondary">← Назад</a>
+        {% endif %}
+
+        <div class="nav-spacer"></div>
+
+        {% if demo_url %}
+        <a href="{{ demo_url }}" class="btn btn-outline">⚡ Демо</a>
+        {% endif %}
+
+        {% if next_url %}
+        <form method="post" action="{{ next_url }}" id="next-form" class="inline-form">
+            <button type="submit" class="btn btn-primary" id="next-btn">Далее →</button>
+        </form>
+        {% endif %}
+    </nav>
+    {% endif %}
+
+</div>
+
+<!-- Flash-сообщения -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container">
+    {% for category, message in messages %}
+    <div class="flash flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

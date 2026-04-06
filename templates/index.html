@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Настройки — Карьерные ориентации{% endblock %}
+
+{% block content %}
+<div class="page-content">
+
+    <section class="info-card">
+        <h2>📋 Назначение теста</h2>
+        <p>
+            Опросник «Карьерные ориентации» Э. Шейна (адаптация А.А. Жданович) 
+            и «Опросник мотивации к карьере» (А. Ноэ, адаптация Е.А. Могилёвкина).
+        </p>
+        <p>
+            Эдгар Шейн выделил восемь основных карьерных стратегий («якорей»), 
+            с помощью которых можно характеризовать карьерные устремления человека 
+            и место карьеры в системе его жизненных ценностей.
+        </p>
+    </section>
+
+    <section class="info-card">
+        <h2>📝 Инструкция</h2>
+        <p>Иследование проводится с научной целью. Отвечайте искренне.</p>
+        <p><strong>Шкала оценки (1–5):</strong></p>
+        <ul class="scale-desc">
+            <li><strong>1</strong> — совершенно не важно / совершенно не согласен</li>
+            <li><strong>2</strong> — редко важно / не согласен</li>
+            <li><strong>3</strong> — иногда важно / согласен в некоторой степени</li>
+            <li><strong>4</strong> — важно / согласен</li>
+            <li><strong>5</strong> — исключительно важно / совершенно согласен</li>
+        </ul>
+    </section>
+
+    <form method="post" action="/" class="settings-form">
+        <div class="form-group">
+            <label for="mgmt_level" class="form-label">
+                Ваш управленческий уровень:
+            </label>
+            <select name="mgmt_level" id="mgmt_level" required class="form-select">
+                <option value="" disabled selected>Выберите уровень…</option>
+                {% for key, (_, label) in mgmt_levels.items() %}
+                <option value="{{ key }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-large">
+            Начать тестирование →
+        </button>
+    </form>
+
+</div>
+{% endblock %}

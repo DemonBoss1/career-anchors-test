@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Мотивация к карьере — Карьерные ориентации{% endblock %}
+
+{% block content %}
+<div class="page-content">
+
+    <h2>Опросник мотивации к карьере (А. Ноэ)</h2>
+    <p class="questionnaire-hint">
+        Оцените степень согласия с каждым утверждением.
+    </p>
+
+    <form method="post" action="/motivation" id="motivation-form">
+        <div class="questions-list">
+
+            {% for question in questions %}
+            {% set q_num = loop.index %}
+            <div class="question-card">
+                <div class="question-header">
+                    <span class="question-number">{{ q_num }}</span>
+                    <span class="question-text">{{ question }}</span>
+                </div>
+
+                <div class="radio-chips">
+                    {% for val in range(1, 6) %}
+                    <label class="chip-label">
+                        <input type="radio" name="q{{ q_num }}" value="{{ val }}"
+                               {% if answers.get(q_num) == val %}checked{% endif %}
+                               required>
+                        <span class="chip-btn">{{ val }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">
+                Далее →
+            </button>
+        </div>
+    </form>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('motivation-form').addEventListener('submit', function(e) {
+    let allAnswered = true;
+    for (let i = 1; i <= {{ questions|length }}; i++) {
+        if (!this.querySelector('input[name="q' + i + '"]:checked')) {
+            allAnswered = false;
+            const card = this.querySelector('input[name="q' + i + '"]').closest('.question-card');
+            card.classList.add('unanswered');
+            if (allAnswered) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        } else {
+            const card = this.querySelector('input[name="q' + i + '"]').closest('.question-card');
+            card.classList.remove('unanswered');
+        }
+    }
+    if (!allAnswered) {
+        e.preventDefault();
+        alert('Пожалуйста, ответьте на все вопросы.');
+    }
+});
+
+document.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        this.closest('.question-card').classList.remove('unanswered');
+    });
+});
+</script>
+{% endblock %}

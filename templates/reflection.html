@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Рефлексия — Карьерные ориентации{% endblock %}
+
+{% block content %}
+<div class="page-content">
+
+    <h2>💭 Рефлексия</h2>
+
+    <div class="info-card">
+        <p class="reflection-question">
+            <strong>Вопрос:</strong> Какие вопросы для Вас лично оказались наиболее важными 
+            в аспекте планирования Вашей карьеры?
+        </p>
+        <p class="hint">
+            Напишите несколько предложений. Это поможет Вам осмыслить результаты тестирования.
+        </p>
+    </div>
+
+    <form method="post" action="/reflection" id="reflection-form">
+        <div class="form-group">
+            <textarea
+                name="reflection"
+                id="reflection"
+                rows="6"
+                placeholder="Напишите ваш ответ здесь..."
+                class="form-textarea"
+            >{{ existing_text }}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">
+                Показать результаты →
+            </button>
+        </div>
+    </form>
+
+</div>
+{% endblock %}
